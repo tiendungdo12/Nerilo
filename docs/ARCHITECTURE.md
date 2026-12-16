@@ -1,4 +1,4 @@
-# RE_Ecosystem Architecture
+# Nerilo Architecture
 
 > **Status:** Canonical TARGET, clarified 13 October 2026. [CURRENT_STATE](CURRENT_STATE.md) records source facts. [Architecture source chain](ARCHITECTURE_RESET.md#architecture-source-chain) explains the approved terminology correction.
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | **RE Platform Core / RE Core** | Domain/state, persistence, Evidence/Finding, Capability/Policy, Verification, Context/Cache, deterministic RE and tool adapters | Works without LLM, AI Harness, MCP transport or GUI |
 | **RE Agent Runtime = AI Harness** | Planner, agent loop, model routing, skill/goal execution, subagents, retries and agent memory/context | Optional H7 component consuming Core services |
-| **RE Command Center** | WinUI control plane for projects/cases/artifacts/runs/evidence/findings/reports, policies and available agent/session views | Optional client consuming Core, optionally requesting agent actions |
+| **Nerilo** | WinUI control plane for projects/cases/artifacts/runs/evidence/findings/reports, policies and available agent/session views | Optional client consuming Core, optionally requesting agent actions |
 
 **RE Platform = Core + protocol adapters + optional Agent Runtime.** Command Center is the other product block. A plain Core use case can execute analysis, persist a Run and Evidence, create Findings and verify them without an agent.
 
@@ -16,7 +16,7 @@
 flowchart TB
   External["Existing external agent / harness"]
   Host["Headless Platform host / MCP server (H3)"]
-  UI["Optional RE Command Center"]
+  UI["Optional Nerilo"]
   ACP["Compatible IDE / ACP client"]
   Runtime["Optional RE Agent Runtime<br/>AI Harness (H7)"]
   subgraph PlatformCore["RE Platform Core"]
@@ -38,16 +38,16 @@ External agents use their own agent loop. They do not pass through our H7 Runtim
 
 ## Logical Core vs projects
 
-Logical Platform Core is not identical to the current assembly `RE.Core`. Preserve the existing solution during migration:
+Logical Platform Core is not identical to the current assembly `Nerilo.Core`. Preserve the existing solution during migration:
 
 | Project | Target role |
 |---|---|
-| `RE.Domain` | Platform domain types/invariants; no UI, SQLite, protocol SDK or model types |
-| `RE.Core` | Existing RE analysis library/contracts; current mixed responsibilities are transitional |
-| `RE.Application` | Platform Core use cases, state orchestration, policy/capability/context ports and logic |
-| `RE.Infrastructure` | Platform persistence and concrete adapters; separate existing AI/provider code from required Core composition |
-| `RE.Platform.Windows` | Windows-specific platform adapters behind portable contracts |
-| `RE.Presentation`, `RE.WinUI`, `RE.SecondUI` | Optional presentation/client projects |
+| `Nerilo.Domain` | Platform domain types/invariants; no UI, SQLite, protocol SDK or model types |
+| `Nerilo.Core` | Existing RE analysis library/contracts; current mixed responsibilities are transitional |
+| `Nerilo.Application` | Platform Core use cases, state orchestration, policy/capability/context ports and logic |
+| `Nerilo.Infrastructure` | Platform persistence and concrete adapters; separate existing AI/provider code from required Core composition |
+| `Nerilo.Windows` | Windows-specific platform adapters behind portable contracts |
+| `Nerilo.Presentation`, `Nerilo.Legacy.WinUI`, `Nerilo.Legacy.SecondUI` | Optional presentation/client projects |
 | `RE.AgentRuntime` | Proposed H7 runtime component name; no such complete project is claimed CURRENT |
 
 Dependency direction remains inward: Core application services depend on Domain contracts; Infrastructure implements application ports and is wired by executable composition roots. Domain/application do not depend on concrete Infrastructure. Persistence is a Core capability implemented through those ports, not in pure domain classes. Windows/native adapters do not introduce GUI/agent requirements. Do not create `RE.Harness` at H0 to house state/policy. The suggested `src/` tree is not a mandated immediate code move.

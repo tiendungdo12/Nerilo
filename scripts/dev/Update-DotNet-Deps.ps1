@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Automatically check, update, and clean Windows App SDK, .NET Templates and NuGet packages for RE_Ecosystem.
+    Automatically check, update, and clean Windows App SDK, .NET Templates and NuGet packages for Nerilo.
 
 .DESCRIPTION
     Just run the script (no parameters needed), it will:
@@ -14,7 +14,7 @@
 
 param (
     [string]$Choice = "",
-    [string]$SolutionPath = "RE_Ecosystem.slnx"
+    [string]$SolutionPath = "Nerilo.slnx"
 )
 
 $ErrorActionPreference = "Stop"

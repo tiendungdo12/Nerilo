@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Build and promote native dependencies for RE_Ecosystem dev pipeline.
+    Build and promote native dependencies for Nerilo dev pipeline.
 
 .DESCRIPTION
     This script automates the dev -> production workflow for dependencies built from source:
@@ -610,7 +610,7 @@ function Invoke-Build-Binwalk {
         $LibRs = Join-Path $BinwalkSrcDir "src\lib.rs"
         $FfiCode = @"
 
-// --- INJECTED BY RE ECOSYSTEM ---
+// --- INJECTED BY NERILO ---
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
 
@@ -852,7 +852,7 @@ foreach ($key in @('Die', 'DieDb', 'Binwalk')) {
 
 Write-Host ""
 Write-Host "=========================================================" -ForegroundColor Cyan
-Write-Host "   RE ECOSYSTEM - NATIVE DEPENDENCIES" -ForegroundColor Cyan
+Write-Host "   NERILO - NATIVE DEPENDENCIES" -ForegroundColor Cyan
 Write-Host "=========================================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Native dependencies summary ($($NativeTable.Count) dependencies):" -ForegroundColor Cyan

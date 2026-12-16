@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Nerilo.Domain\Nerilo.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Nerilo.Application\Nerilo.Application.csproj" />
+    <ProjectReference Include="..\..\src\Nerilo.Infrastructure\Nerilo.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Nerilo.Presentation\Nerilo.Presentation.csproj" />
+  </ItemGroup>
+</Project>

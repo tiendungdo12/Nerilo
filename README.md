@@ -14,13 +14,13 @@ The repository contains a C#/.NET implementation, a Windows desktop interface, P
 
 | Area | Implemented foundation | Source |
 |---|---|---|
-| Deterministic triage | `ITriagePipeline → TriageService`; native/.NET analysis and direct subprocess execution, without an LLM or MCP in the canonical triage path | [Pipeline](RE.Core/Abstractions/ITriagePipeline.cs), [service](RE.Core/Services/TriageService.cs) |
-| Binary inspection | File hashes, metadata, PE section/entropy/import signals, Windows signature checks, and Detect It Easy/Binwalk adapter paths | [Analysis implementation](RE.Core/StaticAnalysis/), [Python analyzer](mcp_server/triage_analyzer.py) |
+| Deterministic triage | `ITriagePipeline → TriageService`; native/.NET analysis and direct subprocess execution, without an LLM or MCP in the canonical triage path | [Pipeline](src/Nerilo.Core/Abstractions/ITriagePipeline.cs), [service](src/Nerilo.Core/Services/TriageService.cs) |
+| Binary inspection | File hashes, metadata, PE section/entropy/import signals, Windows signature checks, and Detect It Easy/Binwalk adapter paths | [Analysis implementation](src/Nerilo.Core/StaticAnalysis/), [Python analyzer](mcp_server/triage_analyzer.py) |
 | Android inspection | APK/container and manifest analysis, including Android metadata and permission signals | [Python analyzer](mcp_server/triage_analyzer.py) |
-| Results and reporting | Structured triage results, analyzer errors, pipeline recommendations and Markdown reports | [Result model](RE.Domain/Models/TriageResult.cs), [report generator](mcp_server/report_generator.py) |
-| Desktop workflow | WinUI triage interface consuming the pipeline and saving triage history | [Triage ViewModel](RE.WinUI/ViewModels/TriageViewModel.cs) |
-| Local persistence | SQLite-backed project, chat and triage history | [KnowledgeStore](RE.Infrastructure/Persistence/KnowledgeStore.cs) |
-| Regression coverage | Tests for deterministic execution, cancellation, subprocess/native failures, malformed inputs, large files and report sanitization | [C# tests](App_Test/DeterministicTriageTests.cs), [Python tests](mcp_server/test_triage.py) |
+| Results and reporting | Structured triage results, analyzer errors, pipeline recommendations and Markdown reports | [Result model](src/Nerilo.Domain/Models/TriageResult.cs), [report generator](mcp_server/report_generator.py) |
+| Desktop workflow | WinUI triage interface consuming the pipeline and saving triage history | [Triage ViewModel](legacy/Nerilo.Legacy.WinUI/ViewModels/TriageViewModel.cs) |
+| Local persistence | SQLite-backed project, chat and triage history | [KnowledgeStore](src/Nerilo.Infrastructure/Persistence/KnowledgeStore.cs) |
+| Regression coverage | Tests for deterministic execution, cancellation, subprocess/native failures, malformed inputs, large files and report sanitization | [C# tests](tests/Nerilo.Legacy.Tests/DeterministicTriageTests.cs), [Python tests](mcp_server/test_triage.py) |
 
 Available analysis depends on the selected native libraries, Python dependencies and input format. A triage score is a heuristic signal for investigation, not a verified malware verdict.
 
@@ -41,15 +41,15 @@ The research objective is to reduce repetitive analysis work while preserving th
 
 ## Architecture
 
-Nerilo has two product blocks: **RE Platform** and **RE Command Center**. The platform contains a Core, protocol adapters and an optional Agent Runtime.
+Nerilo has two product blocks: **RE Platform** and **Nerilo**. The platform contains a Core, protocol adapters and an optional Agent Runtime.
 
 | Component | Responsibility | Delivery status |
 |---|---|---|
 | **RE Platform Core / RE Core** | Canonical state, persistence, Evidence/Finding, capability/policy, verification, bounded evidence context/cache and RE adapters | Existing implementation slices; full platform contracts and services are planned |
 | **RE Agent Runtime = AI Harness** | Planner, agent loop, model routing, skill/goal execution, agent memory, budgets and subagents | Optional H7 milestone |
-| **RE Command Center** | Windows/WinUI control plane for manual workflows, reports and optional agent interaction | Existing desktop prototype; full H6 control plane is planned |
+| **Nerilo** | Windows/WinUI control plane for manual workflows, reports and optional agent interaction | Existing desktop prototype; full H6 control plane is planned |
 
-The **logical Platform Core is broader than the C# project named `RE.Core`**. Domain, Application, Infrastructure and adapter projects contribute to it. Migration proceeds within the existing solution.
+The **logical Platform Core is broader than the C# project named `Nerilo.Core`**. Domain, Application, Infrastructure and adapter projects contribute to it. Migration proceeds within the existing solution.
 
 The target consumer paths are:
 
@@ -119,11 +119,11 @@ After configuring those prerequisites, the repository entry points are:
 git clone https://github.com/tiendungdo12/Nerilo.git
 cd Nerilo
 pwsh -NoProfile -File scripts/Setup-Runtime.ps1
-dotnet restore RE_Ecosystem.slnx
-dotnet build RE.WinUI/RE.WinUI.csproj -p:Platform=x64 -r win-x64
+dotnet restore Nerilo.slnx
+dotnet build legacy/Nerilo.Legacy.WinUI/Nerilo.Legacy.WinUI.csproj -p:Platform=x64 -r win-x64
 ```
 
-Regression checks: `dotnet test App_Test/App_Test.csproj` and `.\Python_Runtime\python.exe mcp_server/test_triage.py`. Optional UI verification: `pwsh -NoProfile -File scripts/Verify-Publication-UI.ps1`; it launches a local instance with isolated synthetic data.
+Regression checks: `dotnet test tests/Nerilo.Legacy.Tests/Nerilo.Legacy.Tests.csproj` and `.\Python_Runtime\python.exe mcp_server/test_triage.py`. Optional UI verification: `pwsh -NoProfile -File scripts/Verify-Publication-UI.ps1`; it launches a local instance with isolated synthetic data.
 
 Settings are stored under `%LOCALAPPDATA%/RE_Ecosystem/Settings/`; API keys are DPAPI-protected files referenced by metadata. Legacy project/chat/triage history remains in the ignored root `knowledge.db`. The explicit developer variable `RE_ECOSYSTEM_USER_DATA_ROOT` redirects settings and the legacy database to an isolated directory without relocating normal user data.
 

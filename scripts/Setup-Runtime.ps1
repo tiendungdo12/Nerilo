@@ -7,7 +7,7 @@ param([string]$RepositoryRoot = (Split-Path -Parent $PSScriptRoot))
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $repo = [IO.Path]::GetFullPath($RepositoryRoot)
-if (-not (Test-Path -LiteralPath (Join-Path $repo 'RE_Ecosystem.slnx'))) { throw 'Select an RE_Ecosystem repository root.' }
+if (-not (Test-Path -LiteralPath (Join-Path $repo 'Nerilo.slnx'))) { throw 'Select a Nerilo repository root.' }
 $lockPath = Join-Path $repo 'scripts/runtime-lock.json'
 $lock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json
 $requirements = Join-Path $repo 'mcp_server/requirements-win-x64.lock'

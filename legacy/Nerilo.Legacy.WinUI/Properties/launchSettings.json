@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Nerilo (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Nerilo (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

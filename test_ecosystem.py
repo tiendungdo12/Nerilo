@@ -99,7 +99,7 @@ if __name__ == "__main__":
         sys.exit(1)
         
     print(f"=====================================")
-    print(f" RE ECOSYSTEM 2.0 - INTEGRATION TEST")
+    print(f" NERILO 2.0 - INTEGRATION TEST")
     print(f"=====================================")
     test_lief(target)
     test_binwalk(target, lib_dir)

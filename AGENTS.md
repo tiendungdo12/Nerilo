@@ -64,10 +64,10 @@ These rules apply when developing, designing, refactoring, or reviewing Windows 
   // Specify custom drag region element (e.g., a Grid or Grid column)
   SetTitleBar(CustomTitleBarGrid);
   ```
-## 9. Quy tắc riêng của RE_Ecosystem
+## 9. Quy tắc riêng của Nerilo
 
 - Đọc `docs/DOCUMENTATION_INDEX.md` để tìm nguồn chuẩn. `STRATEGY.md` là roadmap; `docs/CURRENT_STATE.md` là snapshot code. Phân biệt rõ **CURRENT / TARGET / EXPERIMENTAL / HISTORICAL**; không tạo code từ README target như thể class đã tồn tại.
-- Product boundary: **RE Platform Core sở hữu state/persistence/evidence/capability/policy/verification/context và RE adapters. RE Agent Runtime = AI Harness là thành phần H7 tùy chọn; RE Command Center là control plane tùy chọn.** Platform Core rộng hơn project C# `RE.Core`; Domain/Application/Infrastructure là các phần triển khai platform.
+- Product boundary: **RE Platform Core sở hữu state/persistence/evidence/capability/policy/verification/context và RE adapters. RE Agent Runtime = AI Harness là thành phần H7 tùy chọn; Nerilo là control plane tùy chọn.** Platform Core rộng hơn project C# `Nerilo.Core`; Domain/Application/Infrastructure là các phần triển khai platform.
 - H0-H6 và external agents không cần Runtime của ta. H3 là headless Platform host/MCP server cung cấp Core services; MCP không phải agent loop. Giữ backend policy trong Core cho GUI, CLI, external agents và Runtime.
 - ContextBroker/EvidenceResolver của Core khác với agent planning/conversation memory. H6 ExternalSessionLink chỉ lưu metadata/material được cung cấp; không giả định transcript, live status hoặc quyền điều khiển host. Xem `docs/ARCHITECTURE_RESET.md` cho chuỗi nguồn New_Strategy + phần chat bổ sung.
 - PRE-H0 deterministic triage được user xác nhận **DONE**. Giữ nguyên baseline. Phase 1 triage không gọi LLM và canonical path không qua MCP. Direct native/.NET/subprocess được phép.

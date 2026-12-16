@@ -19,7 +19,7 @@ $env:RE_ECOSYSTEM_USER_DATA_ROOT = $data
 $env:WINAPP_UI_WORKFLOW_ID = [guid]::NewGuid().ToString('N')
 $appProcessId = 0
 $results = [Collections.Generic.List[object]]::new()
-$template = Join-Path $repo 'RE.WinUI/AgentConfigs/Global_Settings.json'
+$template = Join-Path $repo 'legacy/Nerilo.Legacy.WinUI/AgentConfigs/Global_Settings.json'
 $originalHash = (Get-FileHash -LiteralPath $template -Algorithm SHA256).Hash
 function Checked([string[]]$Arguments) {
     $output = @(& winapp @Arguments)
@@ -28,7 +28,7 @@ function Checked([string[]]$Arguments) {
 }
 function Ui([string[]]$Arguments) { Checked (@('ui') + $Arguments + @('-a', [string]$appProcessId)) }
 function Start-App {
-    $output = Checked @('run',(Join-Path $repo 'RE.WinUI/RE.WinUI.csproj'),'--arch','x64','--detach','--json')
+    $output = Checked @('run',(Join-Path $repo 'legacy/Nerilo.Legacy.WinUI/Nerilo.Legacy.WinUI.csproj'),'--arch','x64','--detach','--json')
     $text = $output -join "`n"
     $match = [regex]::Match($text, '(?s)\{\s*"ProcessId"\s*:\s*(\d+)\s*\}')
     if (-not $match.Success) { throw 'No application PID returned.' }

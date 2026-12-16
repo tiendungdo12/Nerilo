@@ -1,13 +1,13 @@
-# Setup-Prod.ps1 — RE_Ecosystem Production Installation
+# Setup-Prod.ps1 — Nerilo Production Installation
 #
-# MUC DICH: Huong dan cai dat va setup moi truong cho RE_Ecosystem.
+# MUC DICH: Huong dan cai dat va setup moi truong cho Nerilo.
 # Antigravity CLI (agy.exe) da bi loai bo - khong con la target cua du an.
 #
 # DEV SETUP: Chay scripts/dev/Build-Native-Deps.ps1 de build DIE, Binwalk, Python runtime tu source.
 # PRODUCTION: Chi can cac file trong lib/ va Rules/ da duoc bundle.
 
 Write-Host "=========================================================" -ForegroundColor Cyan
-Write-Host "  RE ECOSYSTEM - INSTALLATION GUIDE" -ForegroundColor Cyan
+Write-Host "  NERILO - INSTALLATION GUIDE" -ForegroundColor Cyan
 Write-Host "=========================================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Antigravity CLI (agy.exe) da bi loai bo khoi du an."

@@ -1,6 +1,6 @@
 # triage_analyzer.py
 """
-Core Deterministic Static Analysis Engine (RE Ecosystem 2.0).
+Core Deterministic Static Analysis Engine (Nerilo 2.0).
 Doc lap voi FastMCP va LLM - phuc vu cho ca Subprocess Lane va Legacy MCP Wrapper.
 Tich hop LIEF, AXML Android Parser, Section Anomaly & IAT Threat Matrix, YARA Packer Detection.
 """

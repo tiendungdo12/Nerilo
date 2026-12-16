@@ -20,7 +20,7 @@
 
 ## Architecture source chain
 
-[New_Strategy.md](../New_Strategy.md) and the [handoff](<../RE_Ecosystem — Full Context - Handoff sang tài khoản khác.md>) preserve the vision input. The [following conversation](reference/ARCHITECTURE_TERMINOLOGY_CLARIFICATION.md) is copied verbatim and clarifies ambiguous terminology: Core owns platform state/policy/etc.; AI Harness means optional Agent Runtime. Canonical docs express that approved interpretation; transcript examples are not inventories of existing source types or mandates to move folders.
+[New_Strategy.md](../New_Strategy.md) and the [handoff](<../Nerilo — Full Context - Handoff sang tài khoản khác.md>) preserve the vision input. The [following conversation](reference/ARCHITECTURE_TERMINOLOGY_CLARIFICATION.md) is copied verbatim and clarifies ambiguous terminology: Core owns platform state/policy/etc.; AI Harness means optional Agent Runtime. Canonical docs express that approved interpretation; transcript examples are not inventories of existing source types or mandates to move folders.
 
 Historical research/knowledge-base/tool/model-loading/SRS originals retain their body. Their notices point to current contracts. Generated reports and unrelated specialized skills remain preserved.
 
@@ -95,21 +95,21 @@ Skills guide repository work; they do not duplicate contract ownership or prove 
 | `Malware_API_Blacklist_Sources.md` | Detection/rule source reference |
 | `New_Strategy.md` | Architecture source input; clarification governs |
 | `Prerequisites.md` | Project support guide (CURRENT vs TARGET) |
-| `RE.Application/README.md` | Project/developer guide (CURRENT vs TARGET) |
-| `RE.Core/README.md` | Project/developer guide (CURRENT vs TARGET) |
-| `RE.Domain/README.md` | Project/developer guide (CURRENT vs TARGET) |
-| `RE.Infrastructure/README.md` | Project/developer guide (CURRENT vs TARGET) |
-| `RE.Platform.Windows/README.md` | Project/developer guide (CURRENT vs TARGET) |
-| `RE.Presentation/README.md` | Project/developer guide (CURRENT vs TARGET) |
-| `RE.SecondUI/README.md` | Project/developer guide (CURRENT vs TARGET) |
-| `RE.WinUI/AgentConfigs/IDENTITY.md` | App-agent guidance |
-| `RE.WinUI/README.md` | Project/developer guide (CURRENT vs TARGET) |
-| `RE.WinUI/Reports/knowledge.db_unknown.md` | Generated report sample (preserved) |
-| `RE.WinUI/Reports/peg.exe_186c666ec83e3ea10ee346d7da89c6a4.md` | Generated report sample (preserved) |
-| `RE.WinUI/Reports/peg_049A0000.dll_c491311c6ec05edf6d9f596d55151e2e.md` | Generated report sample (preserved) |
+| `src/Nerilo.Application/README.md` | Project/developer guide (CURRENT vs TARGET) |
+| `src/Nerilo.Core/README.md` | Project/developer guide (CURRENT vs TARGET) |
+| `src/Nerilo.Domain/README.md` | Project/developer guide (CURRENT vs TARGET) |
+| `src/Nerilo.Infrastructure/README.md` | Project/developer guide (CURRENT vs TARGET) |
+| `src/Nerilo.Windows/README.md` | Project/developer guide (CURRENT vs TARGET) |
+| `src/Nerilo.Presentation/README.md` | Project/developer guide (CURRENT vs TARGET) |
+| `legacy/Nerilo.Legacy.SecondUI/README.md` | Project/developer guide (CURRENT vs TARGET) |
+| `legacy/Nerilo.Legacy.WinUI/AgentConfigs/IDENTITY.md` | App-agent guidance |
+| `legacy/Nerilo.Legacy.WinUI/README.md` | Project/developer guide (CURRENT vs TARGET) |
+| `legacy/Nerilo.Legacy.WinUI/Reports/knowledge.db_unknown.md` | Generated report sample (preserved) |
+| `legacy/Nerilo.Legacy.WinUI/Reports/peg.exe_186c666ec83e3ea10ee346d7da89c6a4.md` | Generated report sample (preserved) |
+| `legacy/Nerilo.Legacy.WinUI/Reports/peg_049A0000.dll_c491311c6ec05edf6d9f596d55151e2e.md` | Generated report sample (preserved) |
 | `README.md` | Canonical document / repository instruction |
 | `RE_AI_Agent_Knowledge_Base_2026-09-20.md` | Historical/research reference |
-| `RE_Ecosystem — Full Context - Handoff sang tài khoản khác.md` | Architecture source input; clarification governs |
+| `Nerilo — Full Context - Handoff sang tài khoản khác.md` | Architecture source input; clarification governs |
 | `SRS_Progress_Tracking.md` | Canonical document / repository instruction |
 | `STRATEGY.md` | Canonical document / repository instruction |
 | `Tool_Integration_Analysis.md` | Historical/research reference |

@@ -10,7 +10,7 @@ The previous documentation incorrectly called Core state/policy/application serv
 
 ## Product decision
 
-RE Platform consists of **RE Platform Core + protocol adapters + optional RE Agent Runtime**. RE Command Center is the optional Windows control-plane product using Platform. Core owns state, persistence, evidence, policy, capability, verification, context/cache, deterministic analysis and tool adapters.
+RE Platform consists of **RE Platform Core + protocol adapters + optional RE Agent Runtime**. Nerilo is the optional Windows control-plane product using Platform. Core owns state, persistence, evidence, policy, capability, verification, context/cache, deterministic analysis and tool adapters.
 
 External agents use their own harness and reach Core through the H3 Platform host/MCP server. They do not require our Runtime or Command Center. A Platform host process/needed adapter dependencies still have to be available for remote/client transport; Core library use requires no MCP.
 
@@ -42,7 +42,7 @@ External agents use their own harness and reach Core through the H3 Platform hos
 | Planner/model/agent loop, goals/subagents, agent memory | Optional RE Agent Runtime = AI Harness | H7 |
 | Evaluation and justified federation | Platform services / consumer integrations | H9 |
 
-The source tree suggested in the continuation is an organization proposal. Existing `RE.Core` is not the whole logical Platform Core. `RE.AgentRuntime` is the proposed optional-runtime component name; this edit creates no project or code.
+The source tree suggested in the continuation is an organization proposal. Existing `Nerilo.Core` is not the whole logical Platform Core. `RE.AgentRuntime` is the proposed optional-runtime component name; this edit creates no project or code.
 
 ## Compatibility and proof
 

@@ -45,17 +45,17 @@ desktop.ini
 /knowledge.db-shm
 /knowledge.db-journal
 /.codex/config.toml
-/RE.WinUI/Temp/
+/legacy/Nerilo.Legacy.WinUI/Temp/
 # Local runs, diagnostic evidence and generated metadata stay on disk.
 /artifacts/
 /r0a-diagnostic-test.binlog
 /RE.Workbench.WinUI-PE-metadata.json
 *.bak
 *.orig
-/RE.WinUI/Reports/*
-!/RE.WinUI/Reports/knowledge.db_unknown.md
-!/RE.WinUI/Reports/peg.exe_186c666ec83e3ea10ee346d7da89c6a4.md
-!/RE.WinUI/Reports/peg_049A0000.dll_c491311c6ec05edf6d9f596d55151e2e.md
+/legacy/Nerilo.Legacy.WinUI/Reports/*
+!/legacy/Nerilo.Legacy.WinUI/Reports/knowledge.db_unknown.md
+!/legacy/Nerilo.Legacy.WinUI/Reports/peg.exe_186c666ec83e3ea10ee346d7da89c6a4.md
+!/legacy/Nerilo.Legacy.WinUI/Reports/peg_049A0000.dll_c491311c6ec05edf6d9f596d55151e2e.md
 
 # Build failure log — ghi nhận commit gây lỗi, không commit vào repo
 scripts/dev/Build-Failures.log

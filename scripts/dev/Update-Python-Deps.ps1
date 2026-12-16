@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Automatically check, update, and clean Python dependencies for RE_Ecosystem.
+    Automatically check, update, and clean Python dependencies for Nerilo.
 
 .DESCRIPTION
     This script will:

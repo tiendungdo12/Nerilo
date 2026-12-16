@@ -12,7 +12,7 @@ Compatible IDE → ACP → optional RE Agent Runtime (H7) → RE Platform Core
 
 External agents use their own harness. An H3 headless Platform host exposes Core capabilities and storage-backed use cases without our H7 Runtime or WinUI. It may be launched as an MCP-server subprocess by a compatible client. Core library use does not require any MCP transport.
 
-MCP client/host/server roles are protocol roles, not synonyms for AI Harness, Case or RE_Ecosystem state ownership. The Platform host is our server-side composition process. Canonical RE IDs remain explicit across clients.
+MCP client/host/server roles are protocol roles, not synonyms for AI Harness, Case or Nerilo state ownership. The Platform host is our server-side composition process. Canonical RE IDs remain explicit across clients.
 
 ## Interface responsibilities
 

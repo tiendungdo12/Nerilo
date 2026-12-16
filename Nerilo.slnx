@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations><Platform Name="x64" /></Configurations>
+  <Project Path="tests/Nerilo.Legacy.Tests/Nerilo.Legacy.Tests.csproj" />
+  <Project Path="src/Nerilo.Application/Nerilo.Application.csproj" />
+  <Project Path="src/Nerilo.Core/Nerilo.Core.csproj" />
+  <Project Path="src/Nerilo.Domain/Nerilo.Domain.csproj" />
+  <Project Path="src/Nerilo.Infrastructure/Nerilo.Infrastructure.csproj" />
+  <Project Path="src/Nerilo.Windows/Nerilo.Windows.csproj" />
+  <Project Path="src/Nerilo.Presentation/Nerilo.Presentation.csproj" />
+  <Project Path="legacy/Nerilo.Legacy.SecondUI/Nerilo.Legacy.SecondUI.csproj" />
+  <Project Path="legacy/Nerilo.Legacy.WinUI/Nerilo.Legacy.WinUI.csproj" />
+</Solution>

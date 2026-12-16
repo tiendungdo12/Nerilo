@@ -2,7 +2,7 @@
 
 > **Lưu ý (13/10/2026):** Các ví dụ scaffold/build bên dưới là hướng dẫn WinUI lịch sử; chúng không mô tả headless Platform host. RE Platform Core hoạt động không cần Command Center hoặc RE Agent Runtime/AI Harness; H3 CLI/MCP phục vụ Core services. Xác minh script/template/package còn tồn tại trước khi dùng lệnh mẫu. Trạng thái implementation: [`CURRENT_STATE.md`](CURRENT_STATE.md); kiến trúc host: [`INTEROPERABILITY.md`](INTEROPERABILITY.md).
 
-Tài liệu này tổng hợp toàn bộ các lệnh dòng lệnh (CLI) để tạo mới, nâng cấp, dọn dẹp và quản lý vòng đời ứng dụng WinUI 3 / Windows App SDK trong dự án **RE_Ecosystem**.
+Tài liệu này tổng hợp toàn bộ các lệnh dòng lệnh (CLI) để tạo mới, nâng cấp, dọn dẹp và quản lý vòng đời ứng dụng WinUI 3 / Windows App SDK trong dự án **Nerilo**.
 
 ---
 
@@ -87,14 +87,14 @@ Nếu muốn thêm, sửa hoặc xóa từng thư viện bằng tay:
 
 ```powershell
 # Thêm hoặc nâng cấp 1 package lên bản stable mới nhất (không cần truyền --version)
-dotnet add .\RE.WinUI\RE.WinUI.csproj package Microsoft.WindowsAppSDK
-dotnet add .\RE.WinUI\RE.WinUI.csproj package CommunityToolkit.Mvvm
+dotnet add .\legacy\Nerilo.Legacy.WinUI\Nerilo.Legacy.WinUI.csproj package Microsoft.WindowsAppSDK
+dotnet add .\legacy\Nerilo.Legacy.WinUI\Nerilo.Legacy.WinUI.csproj package CommunityToolkit.Mvvm
 
 # Gỡ bỏ package
-dotnet remove .\RE.WinUI\RE.WinUI.csproj package TenPackage
+dotnet remove .\legacy\Nerilo.Legacy.WinUI\Nerilo.Legacy.WinUI.csproj package TenPackage
 
 # Khôi phục dependencies cho toàn bộ solution
-dotnet restore RE_Ecosystem.slnx
+dotnet restore Nerilo.slnx
 
 # Dọn dẹp cache NuGet
 dotnet nuget locals http-cache --clear
@@ -108,13 +108,13 @@ dotnet nuget locals temp --clear
 ### 5.1 Sử dụng `winapp run` (Bắt lỗi XAML và stowed-exceptions tốt nhất)
 ```powershell
 # Chạy kèm chuẩn đoán lỗi XAML
-winapp run .\RE.WinUI\RE.WinUI.csproj --debug-output
+winapp run .\legacy\Nerilo.Legacy.WinUI\Nerilo.Legacy.WinUI.csproj --debug-output
 
 # Chạy bản Release x64
-winapp run .\RE.WinUI\RE.WinUI.csproj -c Release --arch x64
+winapp run .\legacy\Nerilo.Legacy.WinUI\Nerilo.Legacy.WinUI.csproj -c Release --arch x64
 ```
 
 ### 5.2 Sử dụng `dotnet run` (Nhờ hook `Microsoft.Windows.SDK.BuildTools.WinApp`)
 ```powershell
-dotnet run --project .\RE.WinUI\RE.WinUI.csproj
+dotnet run --project .\legacy\Nerilo.Legacy.WinUI\Nerilo.Legacy.WinUI.csproj
 ```

@@ -6,12 +6,12 @@
 
 | Component | Source evidence | Status |
 |---|---|---|
-| Logical RE Platform Core | `RE.Domain` models; `RE.Core` pipeline/wrappers plus legacy MCP/routing; `RE.Application` search/model/usage use cases; `RE.Infrastructure` KnowledgeStore and providers/transports | Existing platform slices; full canonical investigation/policy/evidence services are TARGET |
+| Logical RE Platform Core | `Nerilo.Domain` models; `Nerilo.Core` pipeline/wrappers plus legacy MCP/routing; `Nerilo.Application` search/model/usage use cases; `Nerilo.Infrastructure` KnowledgeStore and providers/transports | Existing platform slices; full canonical investigation/policy/evidence services are TARGET |
 | RE Agent Runtime / AI Harness | Existing chat/provider/bridge code is present, but the solution has no dedicated `RE.AgentRuntime` project | Full optional H7 planner/agent runtime/ACP is not established |
-| RE Command Center | `RE.WinUI` executable and `RE.Presentation` project | Existing UI; H6 canonical control plane and ExternalSessionLink views are TARGET |
+| Nerilo | `Nerilo.Legacy.WinUI` executable and `Nerilo.Presentation` project | Existing UI; H6 canonical control plane and ExternalSessionLink views are TARGET |
 | Independent Platform host | Legacy `mcp_server` exists; no dedicated H3 Core host/CLI in solution | H3 service exposure is TARGET; legacy tool server is not proof of platform integration |
 
-Logical Platform Core spans projects; it is not solely the assembly named `RE.Core`. Do not label Application/Infrastructure as AI Harness merely because they orchestrate deterministic state/tool operations.
+Logical Platform Core spans projects; it is not solely the assembly named `Nerilo.Core`. Do not label Application/Infrastructure as AI Harness merely because they orchestrate deterministic state/tool operations.
 
 ## PRE-H0 and storage evidence
 
@@ -34,7 +34,7 @@ Source has `ITriagePipeline.RunTriageAsync`, direct/native `TriageService`, subp
 - H3 headless Platform host must prove access with WinUI and our Runtime absent.
 - H6 ExternalSessionLink and manual GUI/Core integration remain TARGET; no transcript federation/control access is assumed.
 - H7 optional own Runtime and ACP, H8 governed active adapters and H9 federation/evaluation remain TARGET unless their source/acceptance evidence is added.
-- Host documentation describes viable integration routes, not tested RE_Ecosystem compatibility for every IDE/agent.
+- Host documentation describes viable integration routes, not tested Nerilo compatibility for every IDE/agent.
 
 ## Updating CURRENT
 

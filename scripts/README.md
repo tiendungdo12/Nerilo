@@ -4,7 +4,7 @@
 
 ## Overview
 
-This directory contains all automation scripts for the RE_Ecosystem project, organized by environment.
+This directory contains all automation scripts for the Nerilo project, organized by environment.
 
 ```
 scripts/

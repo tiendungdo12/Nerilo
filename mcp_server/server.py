@@ -1,6 +1,6 @@
 # server.py
 """
-Unified Static Analysis MCP Server (RE Ecosystem 2.0)
+Unified Static Analysis MCP Server (Nerilo 2.0)
 Legacy reference MCP adapter for Phase 1 Static Analysis.
 Canonical deterministic triage in Phase 1 runs directly via ITriagePipeline and direct_triage.py.
 """
