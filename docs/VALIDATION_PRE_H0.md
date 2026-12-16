@@ -1,6 +1,6 @@
 # PRE-H0 Publication Validation
 
-> **Classification: MEASURED**, 14 October 2026. Code snapshot: [`038d4dcc3140858a68c28633cdaee7ee0c198d6d`](https://github.com/tiendungdo12/RE_Ecosystem/commit/038d4dcc3140858a68c28633cdaee7ee0c198d6d). PRE-H0 remains the reported completed baseline; this establishes scoped regression evidence, not H0–H9 acceptance.
+> **Classification: MEASURED**, 14 October 2026. Code snapshot: [`038d4dcc3140858a68c28633cdaee7ee0c198d6d`](https://github.com/tiendungdo12/Nerilo/commit/038d4dcc3140858a68c28633cdaee7ee0c198d6d). PRE-H0 remains the reported completed baseline; this establishes scoped regression evidence, not H0–H9 acceptance.
 
 ## Environment and method
 

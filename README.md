@@ -1,10 +1,10 @@
-# RE_Ecosystem
+# Nerilo
 
 ### Evidence-driven reverse engineering and software analysis
 
-RE_Ecosystem is a research and engineering project developing a platform for structured binary analysis, with deterministic tools providing the evidence and AI agents helping researchers investigate it.
+Nerilo is a research and engineering project developing a platform for structured binary analysis, with deterministic tools providing the evidence and AI agents helping researchers investigate it.
 
-The project addresses a practical problem: reverse-engineering workflows span multiple analyzers, reports, scripts and agent conversations. Results can be difficult to compare, preserve and verify. RE_Ecosystem aims to make the investigation-not the chat session-the durable unit of work, with traceable artifacts, explicit analysis outcomes and findings that can be checked against their sources.
+The project addresses a practical problem: reverse-engineering workflows span multiple analyzers, reports, scripts and agent conversations. Results can be difficult to compare, preserve and verify. Nerilo aims to make each investigation a durable record, with traceable artifacts, explicit analysis outcomes and findings that can be checked against their sources.
 
 **Current stage:** developer prototype with an implemented deterministic triage baseline; the broader platform is under development. **Progress snapshot:** 14 October 2026.
 
@@ -41,7 +41,7 @@ The research objective is to reduce repetitive analysis work while preserving th
 
 ## Architecture
 
-RE_Ecosystem has two product blocks: **RE Platform** and **RE Command Center**. The platform contains a Core, protocol adapters and an optional Agent Runtime.
+Nerilo has two product blocks: **RE Platform** and **RE Command Center**. The platform contains a Core, protocol adapters and an optional Agent Runtime.
 
 | Component | Responsibility | Delivery status |
 |---|---|---|
@@ -85,7 +85,7 @@ The next implementation priority is **H0: durable investigation state**, followe
 
 For the [Google Antigravity scientific-workflow interest program](https://docs.google.com/forms/d/e/1FAIpQLScSnOMSFSm8zfM9siaXufuqAeR6ZP6R33DTzxjqJObjW61GzQ/viewform), the proposed contribution is an applied **software-analysis and security-engineering research workflow**.
 
-RE_Ecosystem offers a concrete deterministic baseline from which to investigate how an agent can select analysis steps, retrieve relevant evidence, generate checkable hypotheses and produce reports an analyst can audit. The proposed evaluation would use public or synthetic artifacts with documented provenance and compare a manual workflow, deterministic tooling and agent-assisted investigation.
+Nerilo offers a concrete deterministic baseline from which to investigate how an agent can select analysis steps, retrieve relevant evidence, generate checkable hypotheses and produce reports an analyst can audit. The proposed evaluation would use public or synthetic artifacts with documented provenance and compare a manual workflow, deterministic tooling and agent-assisted investigation.
 
 | Research question | Proposed evaluation |
 |---|---|
@@ -116,8 +116,8 @@ The published native payload and Python lock are for **Windows x64**. Bootstrap 
 After configuring those prerequisites, the repository entry points are:
 
 ```powershell
-git clone https://github.com/tiendungdo12/RE_Ecosystem.git
-cd RE_Ecosystem
+git clone https://github.com/tiendungdo12/Nerilo.git
+cd Nerilo
 pwsh -NoProfile -File scripts/Setup-Runtime.ps1
 dotnet restore RE_Ecosystem.slnx
 dotnet build RE.WinUI/RE.WinUI.csproj -p:Platform=x64 -r win-x64

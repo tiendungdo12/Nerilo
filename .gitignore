@@ -46,6 +46,10 @@ desktop.ini
 /knowledge.db-journal
 /.codex/config.toml
 /RE.WinUI/Temp/
+# Local runs, diagnostic evidence and generated metadata stay on disk.
+/artifacts/
+/r0a-diagnostic-test.binlog
+/RE.Workbench.WinUI-PE-metadata.json
 *.bak
 *.orig
 /RE.WinUI/Reports/*
